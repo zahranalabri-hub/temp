@@ -18,42 +18,42 @@
     --hot:#f97316; --cold:#38bdf8; --accent:#22c55e;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%}
+  html,body{margin:0;min-height:100%}
   body{
     background:var(--bg);color:var(--text);
     font-family:-apple-system,"SF Arabic","Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;
-    display:flex;flex-direction:column;align-items:center;
-    padding:calc(env(safe-area-inset-top) + 24px) 16px calc(env(safe-area-inset-bottom) + 24px);
+    display:flex;flex-direction:column;align-items:center;min-height:100vh;min-height:100dvh;
+    padding:calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 20px);
   }
-  .wrap{width:100%;max-width:420px;display:flex;flex-direction:column;gap:16px}
-  h1{font-size:20px;margin:0;text-align:center;font-weight:700}
-  .sub{color:var(--muted);text-align:center;font-size:13px;margin-top:-10px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
-  label{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}
+  .wrap{width:100%;max-width:520px;flex:1;display:flex;flex-direction:column;gap:clamp(10px,1.8vh,20px)}
+  h1{font-size:clamp(22px,6vw,28px);margin:0;text-align:center;font-weight:700}
+  .sub{color:var(--muted);text-align:center;font-size:15px;margin-top:-10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(12px,2vh,20px)}
+  label{display:block;color:var(--muted);font-size:15px;margin-bottom:8px}
   .field{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);
          border-radius:14px;padding:4px 14px;direction:ltr}
   .field:focus-within{border-color:var(--cold)}
   input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);
-        font-size:36px;font-weight:700;padding:10px 0;font-variant-numeric:tabular-nums}
-  .unit{font-size:22px;color:var(--muted);font-weight:600}
-  .result{text-align:center;padding:24px 18px}
-  .big{font-size:64px;font-weight:800;line-height:1.1;direction:ltr;font-variant-numeric:tabular-nums;transition:color .3s}
-  .big small{font-size:28px;color:var(--muted);font-weight:600}
-  .feel{margin-top:8px;font-size:15px;color:var(--muted);min-height:20px}
-  .formula{margin-top:14px;font-size:13px;color:var(--muted);direction:ltr;font-family:ui-monospace,Menlo,monospace}
-  .bar{height:8px;border-radius:99px;margin-top:16px;
+        font-size:clamp(34px,min(11vw,6vh),56px);font-weight:700;padding:8px 0;font-variant-numeric:tabular-nums}
+  .unit{font-size:clamp(24px,7vw,32px);color:var(--muted);font-weight:600}
+  .result{text-align:center;padding:16px 18px;flex:1;display:flex;flex-direction:column;justify-content:center}
+  .big{font-size:clamp(60px,min(24vw,13vh),130px);font-weight:800;line-height:1.1;direction:ltr;font-variant-numeric:tabular-nums;transition:color .3s}
+  .big small{font-size:clamp(28px,9vw,44px);color:var(--muted);font-weight:600}
+  .feel{margin-top:6px;font-size:19px;color:var(--muted);min-height:20px}
+  .formula{margin-top:12px;font-size:15px;color:var(--muted);direction:ltr;font-family:ui-monospace,Menlo,monospace}
+  .bar{height:10px;border-radius:99px;margin-top:16px;
        background:linear-gradient(90deg,#38bdf8,#22c55e,#facc15,#f97316,#ef4444);position:relative;direction:ltr}
   .dot{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#fff;
        border:3px solid var(--bg);transform:translate(-50%,-50%);transition:left .3s;left:50%}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;direction:ltr}
   .chip{background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:99px;
-        padding:8px 14px;font-size:14px;cursor:pointer;direction:ltr}
+        padding:12px 2px;font-size:clamp(13px,3.6vw,16px);cursor:pointer;direction:ltr;white-space:nowrap}
   .chip:active{transform:scale(.96)}
   .row{display:flex;gap:8px}
   button.act{flex:1;background:var(--bg);border:1px solid var(--line);color:var(--text);
-             border-radius:14px;padding:12px;font-size:15px;cursor:pointer;font-family:inherit}
+             border-radius:16px;padding:clamp(12px,2vh,18px) 8px;font-size:17px;cursor:pointer;font-family:inherit}
   button.act:active{transform:scale(.98)}
-  .note{color:var(--muted);font-size:12px;text-align:center}
+  .note{color:var(--muted);font-size:13px;text-align:center}
 </style>
 </head>
 <body>
